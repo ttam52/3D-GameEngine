@@ -2,6 +2,21 @@
 #include <glfw3.h>
 #include <iostream>
 
+const char *vertexShaderSource =
+"#version 330 core\n"
+"layout(location = 0) in vec3 aPos;\n"
+"void main()\n"
+"{\n"
+"gl_Position = vec4(aPos.x, aPos.y, aPos.z, 1.0f); \n"
+"}\0";
+
+const char* fragmentShaderSource =
+"#version 330 core\n"
+"out vec4 FragColor;\n"
+"void main()\n"
+"{\n"
+"FragColor = vec4(1.0f, 0.5f, 0.2f, 1.0f);\n"
+"}\0";
 
 void InitGLFW()
 {
@@ -11,8 +26,15 @@ void InitGLFW()
 	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 }
 
-int OpenWindow(GLFWwindow*& window)
+void framebuffer_size_callback(GLFWwindow* window, int width, int height)
 {
+	glViewport(0, 0, width, height);
+}
+
+int SetUpWindow(GLFWwindow*& window)
+{
+	InitGLFW();
+
 	window = glfwCreateWindow(800, 600, "UntitledGameEngine", NULL, NULL);
 	if (window == NULL)
 	{
@@ -22,21 +44,6 @@ int OpenWindow(GLFWwindow*& window)
 	}
 
 	glfwMakeContextCurrent(window);
-	return 0;
-}
-
-void framebuffer_size_callback(GLFWwindow* window, int width, int height)
-{
-	glViewport(0, 0, width, height);
-}
-
-
-int main()
-{
-	InitGLFW();
-
-	GLFWwindow* window = nullptr;
-	if (OpenWindow(window) < 0) { return -1; }
 
 	if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress))
 	{
@@ -45,12 +52,121 @@ int main()
 	}
 
 	glViewport(0, 0, 800, 600);
-
 	glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
 
+	return 0;
+}
 
+void ProcessInput(GLFWwindow* window)
+{
+	if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
+	{
+		glfwSetWindowShouldClose(window, true);
+	}
+}
+
+
+int main()
+{
+	GLFWwindow* window = nullptr;
+	if (SetUpWindow(window) < 0) { return -1; }
+
+	//float vertices[] = {
+	// 0.5f,  0.5f, 0.0f, //top right
+	// 0.5f, -0.5f, 0.0f, //bottom right
+	//-0.5f, -0.5f, 0.0f, //bottom left
+	//-0.5f,  0.5f, 0.0f  //top left
+	//};
+
+	//unsigned int indices[] = {
+	//	0, 1, 3, //tringle1
+	//	1, 2, 3  //tringle2
+	//};
+
+	float vertices1[] =
+	{
+		-0.5f,  0.5f, 0.0f,
+		-1.0f, -0.5f, 0.0f,
+		 0.0f, -0.5f, 0.0f,
+	};
+
+	float vertices2[] =
+	{
+		 0.5f,  0.5f, 0.0f,
+		 0.0f, -0.5f, 0.0f,
+		 1.0f, -0.5f, 0.0f
+	};
+
+	unsigned int VAO1;
+	glGenVertexArrays(1, &VAO1);
+	glBindVertexArray(VAO1);
+
+	unsigned int VBO1;
+	glGenBuffers(1, &VBO1);
+	glBindBuffer(GL_ARRAY_BUFFER, VBO1);
+	glBufferData(GL_ARRAY_BUFFER, sizeof(vertices1), vertices1, GL_STATIC_DRAW);
+
+	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
+	glEnableVertexAttribArray(0);
+
+	unsigned int VAO2;
+	glGenVertexArrays(1, &VAO2);
+	glBindVertexArray(VAO2);
+
+	unsigned int VBO2;
+	glGenBuffers(1, &VBO2);
+	glBindBuffer(GL_ARRAY_BUFFER, VBO2);
+	glBufferData(GL_ARRAY_BUFFER, sizeof(vertices2), vertices2, GL_STATIC_DRAW);
+
+	//unsigned int EBO;
+	//glGenBuffers(1, &EBO);
+	//glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
+	//glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices, GL_STATIC_DRAW);
+
+	unsigned int vertexShader;
+	vertexShader = glCreateShader(GL_VERTEX_SHADER);
+	glShaderSource(vertexShader, 1, &vertexShaderSource, NULL);
+	glCompileShader(vertexShader);
+
+	unsigned int fragmentShader;
+	fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
+	glShaderSource(fragmentShader, 1, &fragmentShaderSource, NULL);
+	glCompileShader(fragmentShader);
+
+	unsigned int shaderProgram;
+	shaderProgram = glCreateProgram();
+	glAttachShader(shaderProgram, vertexShader);
+	glAttachShader(shaderProgram, fragmentShader);
+	glLinkProgram(shaderProgram);
+
+	glDeleteShader(vertexShader);
+	glDeleteShader(fragmentShader);
+
+	glUseProgram(shaderProgram);
+
+	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
+	glEnableVertexAttribArray(0);
+
+	//the render loop
 	while (!glfwWindowShouldClose(window))
 	{
+		//input
+		ProcessInput(window);
+
+		//rendering
+		glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
+		glClear(GL_COLOR_BUFFER_BIT);
+
+		glUseProgram(shaderProgram);
+
+		glBindVertexArray(VAO1);
+		glDrawArrays(GL_TRIANGLES, 0, 3);
+
+		glBindVertexArray(VAO2);
+		glDrawArrays(GL_TRIANGLES, 0, 3);
+		glBindVertexArray(0);
+
+		//events and buffer swap
 		glfwSwapBuffers(window);
 		glfwPollEvents();
 	}
@@ -58,3 +174,13 @@ int main()
 	glfwTerminate();
 	return 0;
 }
+
+//int success;
+//char infoLog[512];
+//glGetShaderiv(fragmentShader, GL_COMPILE_STATUS, &success);
+
+//if (!success)
+//{
+//	glGetShaderInfoLog(fragmentShader, 512, NULL, infoLog);
+//	std::cout << "ERROR::SHADER::VERTEX::COMPILATION_FAILED\n" << infoLog << std::endl;
+//}
