@@ -57,9 +57,12 @@ int main()
 	GLFWwindow* window = nullptr;
 	if (SetUpWindow(window) < 0) { return -1; }
 
+
 	Shader shader(
-		"C:\Users\mgnew\Documents\GitHub\3D GameEngine\3D Game Engine\Shaders\shader.vs",
-		"C:\Users\mgnew\Documents\GitHub\3D GameEngine\3D Game Engine\Shaders\shader.fs");
+		"Shaders/shader.vs",
+		"Shaders/shader.fs"
+	);
+
 
 	float vertices1[] =
 	{
@@ -68,6 +71,14 @@ int main()
 		 0.5f, -0.5f, 0.0f, 0.0f, 0.0f, 1.0f
 	};
 
+	float texCoords[] =
+	{
+		0.0f, 0.0f,
+		1.0f, 0.0f,
+		0.5f, 1.0f
+	};
+
+	//vertices/color
 	unsigned int VAO, VBO;
 	glGenVertexArrays(1, &VAO);
 	glGenBuffers(1, &VBO);
@@ -81,6 +92,14 @@ int main()
 
 	glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*)(3 * sizeof(float)));
 	glEnableVertexAttribArray(1);
+
+	//texturing
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_MIRRORED_REPEAT);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_MIRRORED_REPEAT);
+
+	float borderColor[] = { 1.0f, 1.0f, 0.0f, 1.0f };
+	glTexParameterfv(GL_TEXTURE_2D, GL_TEXTURE_BORDER_COLOR, borderColor);
+
 
 	//the render loop
 	while (!glfwWindowShouldClose(window))

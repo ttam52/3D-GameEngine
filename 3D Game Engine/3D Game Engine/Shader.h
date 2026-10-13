@@ -5,6 +5,7 @@
 #include <fstream>
 #include <sstream>
 #include <iostream>
+#include <filesystem>
 
 class Shader
 {
@@ -41,7 +42,7 @@ public:
 		}
 		catch (std::ifstream::failure e)
 		{
-			std::cout << "ERROR::SHADERLLFILE_NOT_SUCESSFULLY_READ" << std::endl;
+			std::cout << "ERROR::SHADER::FILE_NOT_SUCESSFULLY_READ: " << e.what() << std::endl;
 		}
 
 		const char* vShaderCode = vertexCode.c_str();
