@@ -6,7 +6,7 @@
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Microsoft\\VC\\v170\\Microsoft.CppBuild.targets||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DE6728B7-B57A-4CB7-8F59-8E94EFC2C43B}|3D Game Engine\\3D Game Engine.vcxproj|C:\\USERS\\MGNEW\\DOCUMENTS\\GITHUB\\3D GAMEENGINE\\3D GAME ENGINE\\EXTERNAL\\GLFW\\INCLUDES\\GLAD.H||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "AbsoluteMoniker": "D:0:0:{DE6728B7-B57A-4CB7-8F59-8E94EFC2C43B}|3D Game Engine\\3D Game Engine.vcxproj|C:\\Users\\mgnew\\Documents\\GitHub\\3D GameEngine\\3D Game Engine\\EXTERNAL\\GLFW\\INCLUDES\\GLAD.H||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{DE6728B7-B57A-4CB7-8F59-8E94EFC2C43B}|3D Game Engine\\3D Game Engine.vcxproj|solutionrelative:EXTERNAL\\GLFW\\INCLUDES\\GLAD.H||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
@@ -50,8 +50,7 @@
               "RelativeToolTip": "External\\GLFW\\includes\\glad.h",
               "ViewState": "AgIAAEcAAAAAAAAAAAAiwFcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-09-30T18:22:23.493Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-09-30T18:22:23.493Z"
             },
             {
               "$type": "Document",
@@ -63,8 +62,7 @@
               "RelativeToolTip": "3D Game Engine\\glad.c",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
-              "WhenOpened": "2026-09-30T18:20:05.226Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-09-30T18:20:05.226Z"
             },
             {
               "$type": "Document",
@@ -76,8 +74,7 @@
               "RelativeToolTip": "3D Game Engine\\Main.cpp",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-09-30T18:18:43.651Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-09-30T18:18:43.651Z"
             }
           ]
         }
