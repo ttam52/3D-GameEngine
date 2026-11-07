@@ -1,0 +1,125 @@
+
+# ==============================
+# Build directories
+# ==============================
+build/
+build-*/
+cmake-build-*/
+out/
+bin/
+obj/
+Debug/
+Release/
+x64/
+x86/
+
+# ==============================
+# Compiled files
+# ==============================
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dll
+*.dylib
+*.exe
+*.pdb
+*.ilk
+*.exp
+*.app
+
+# ==============================
+# CMake
+# ==============================
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+compile_commands.json
+CTestTestfile.cmake
+Testing/
+
+# ==============================
+# IDEs and editors
+# ==============================
+.vs/
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.sln
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.VC.db
+*.VC.VC.opendb
+
+# ==============================
+# Debugging and profiling
+# ==============================
+*.dmp
+*.core
+*.prof
+*.profraw
+*.gcda
+*.gcno
+
+# ==============================
+# Logs
+# ==============================
+*.log
+
+# ==============================
+# Temporary files
+# ==============================
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ==============================
+# Dependencies
+# ==============================
+# Ignore downloaded/generated dependencies
+# Keep source dependencies such as GLM if vendored intentionally
+# third_party/
+# external/
+
+# ==============================
+# Generated assets
+# ==============================
+*.cache
+*.shadercache
+
+# ==============================
+# GLM
+# ==============================
+# No special GLM exclusions needed.
+# GLM is a header-only library.
+# Keep glm source headers tracked if vendored.
+
+# ==============================
+# Packaging
+# ==============================
+*.zip
+*.tar
+*.gz
+*.7z
+
+# Visual Studio IntelliSense cache
+*.ipch
+*.opendb
+*.opensdf
+*.sdf
+ipch/
+
+# Visual Studio caches
+.vs/
+*.VC.db
+*.VC.VC.opendb
+*.ipch
+ipch/
