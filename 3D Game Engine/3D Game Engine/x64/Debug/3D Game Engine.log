@@ -1,5 +1,4 @@
-﻿  Main.cpp
-C:\Users\mgnew\Documents\GitHub\3D GameEngine\3D Game Engine\3D Game Engine\Main.cpp(13,22): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data
+﻿  GameObject.cpp
   Renderer.cpp
   Generating Code...
   3D Game Engine.vcxproj -> C:\Users\mgnew\Documents\GitHub\3D GameEngine\3D Game Engine\x64\Debug\3D Game Engine.exe

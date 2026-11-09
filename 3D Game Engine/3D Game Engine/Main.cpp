@@ -1,19 +1,9 @@
-#include "Renderer.h"
-
+#include "JaegerEngine.h"
 
 int main()
 {
-	float deltaTime = 0.0f;
-	float lastFrame = 0.0f;
-
-	Renderer renderer;
-
-	while (renderer.Render(deltaTime))
-	{
-		float currentFrame = glfwGetTime();
-		deltaTime = currentFrame - lastFrame;
-		lastFrame = currentFrame;
-	}
+	JaegerEngine engine;
+	engine.Run();
 	
 	return 0;
 }

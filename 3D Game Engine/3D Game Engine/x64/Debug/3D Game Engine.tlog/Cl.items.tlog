@@ -1,4 +1,10 @@
 C:\Users\mgnew\Documents\GitHub\3D GameEngine\3D Game Engine\3D Game Engine\Camera.cpp;C:\Users\mgnew\Documents\GitHub\3D GameEngine\3D Game Engine\3D Game Engine\x64\Debug\Camera.obj
+C:\Users\mgnew\Documents\GitHub\3D GameEngine\3D Game Engine\3D Game Engine\GameObject.cpp;C:\Users\mgnew\Documents\GitHub\3D GameEngine\3D Game Engine\3D Game Engine\x64\Debug\GameObject.obj
 C:\Users\mgnew\Documents\GitHub\3D GameEngine\3D Game Engine\3D Game Engine\glad.c;C:\Users\mgnew\Documents\GitHub\3D GameEngine\3D Game Engine\3D Game Engine\x64\Debug\glad.obj
+C:\Users\mgnew\Documents\GitHub\3D GameEngine\3D Game Engine\3D Game Engine\JaegerEngine.cpp;C:\Users\mgnew\Documents\GitHub\3D GameEngine\3D Game Engine\3D Game Engine\x64\Debug\JaegerEngine.obj
 C:\Users\mgnew\Documents\GitHub\3D GameEngine\3D Game Engine\3D Game Engine\Main.cpp;C:\Users\mgnew\Documents\GitHub\3D GameEngine\3D Game Engine\3D Game Engine\x64\Debug\Main.obj
+C:\Users\mgnew\Documents\GitHub\3D GameEngine\3D Game Engine\3D Game Engine\Material.cpp;C:\Users\mgnew\Documents\GitHub\3D GameEngine\3D Game Engine\3D Game Engine\x64\Debug\Material.obj
+C:\Users\mgnew\Documents\GitHub\3D GameEngine\3D Game Engine\3D Game Engine\Mesh.cpp;C:\Users\mgnew\Documents\GitHub\3D GameEngine\3D Game Engine\3D Game Engine\x64\Debug\Mesh.obj
 C:\Users\mgnew\Documents\GitHub\3D GameEngine\3D Game Engine\3D Game Engine\Renderer.cpp;C:\Users\mgnew\Documents\GitHub\3D GameEngine\3D Game Engine\3D Game Engine\x64\Debug\Renderer.obj
+C:\Users\mgnew\Documents\GitHub\3D GameEngine\3D Game Engine\3D Game Engine\RenderWindow.cpp;C:\Users\mgnew\Documents\GitHub\3D GameEngine\3D Game Engine\3D Game Engine\x64\Debug\RenderWindow.obj
+C:\Users\mgnew\Documents\GitHub\3D GameEngine\3D Game Engine\3D Game Engine\Texture.cpp;C:\Users\mgnew\Documents\GitHub\3D GameEngine\3D Game Engine\3D Game Engine\x64\Debug\Texture.obj
