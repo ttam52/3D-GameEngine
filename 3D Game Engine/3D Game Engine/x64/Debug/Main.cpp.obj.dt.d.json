@@ -385,8 +385,8 @@
             "c:\\users\\mgnew\\documents\\github\\3d gameengine\\3d game engine\\3d game engine\\mesh.h",
             "c:\\users\\mgnew\\documents\\github\\3d gameengine\\3d game engine\\3d game engine\\vertex.h",
             "c:\\users\\mgnew\\documents\\github\\3d gameengine\\3d game engine\\3d game engine\\camera.h",
-            "c:\\users\\mgnew\\documents\\github\\3d gameengine\\3d game engine\\3d game engine\\gameobject.h",
-            "c:\\users\\mgnew\\documents\\github\\3d gameengine\\3d game engine\\3d game engine\\primitives.h"
+            "c:\\users\\mgnew\\documents\\github\\3d gameengine\\3d game engine\\3d game engine\\collisionmanager.h",
+            "c:\\users\\mgnew\\documents\\github\\3d gameengine\\3d game engine\\3d game engine\\gameobject.h"
         ],
         "ImportedModules": [],
         "ImportedHeaderUnits": []

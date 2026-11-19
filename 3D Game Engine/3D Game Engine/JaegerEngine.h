@@ -1,5 +1,6 @@
 #pragma once
 #include "Renderer.h"
+#include "CollisionManager.h"
 #include "GameObject.h"
 
 class JaegerEngine
@@ -14,6 +15,7 @@ private:
 	void Render();
 
 	Renderer* renderer;
+	CollisionManager* collisionManager;
 
 	float deltaTime, lastFrame;
 	std::vector<GameObject*> gameObjects;

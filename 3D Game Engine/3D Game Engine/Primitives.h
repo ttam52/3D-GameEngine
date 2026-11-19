@@ -1,7 +1,6 @@
 #pragma once
 #include "Vertex.h"
 
-
 namespace Primitives
 {
 	inline std::vector<Vertex> Cube()

@@ -1,19 +1,38 @@
 #include "JaegerEngine.h"
+#include "Physics.h"
 
 JaegerEngine::JaegerEngine()
 {
 	renderer = new Renderer();
+	collisionManager = new CollisionManager();
 
 	deltaTime = 0.0f;
 	lastFrame = 0.0f;
 
-	GameObject* obj = new GameObject(glm::vec3(0, 0, 0), glm::vec3(1, 0, 0));
-	gameObjects.push_back(obj);
+	srand(time(0));
+
+	for (size_t i = 0; i < 5; i++)
+	{
+		float xPos = (rand() % 20) - 10;
+		float yPos = (rand() % 20) - 10;
+		float zPos = (rand() % 20) - 10;
+
+		float xRot = (rand() % 360);
+		float yRot = (rand() % 360);
+		float zRot = (rand() % 360);
+
+		float xVel = (rand() % 2);
+		float yVel = (rand() % 2);
+		float zVel = (rand() % 2);
+
+		gameObjects.push_back(new GameObject(glm::vec3(xPos, yPos, zPos), glm::vec3(xRot, yRot, zRot), 1, glm::vec3(xVel, yVel, zVel)));
+	}
 }
 
 JaegerEngine::~JaegerEngine()
 {
 	delete renderer;
+	delete collisionManager;
 
 	for (GameObject* obj : gameObjects)
 	{
@@ -42,6 +61,8 @@ void JaegerEngine::Update(float deltaTime)
 	{
 		obj->Update(deltaTime);
 	}
+
+	collisionManager->Update(gameObjects);
 }
 
 void JaegerEngine::Render()
