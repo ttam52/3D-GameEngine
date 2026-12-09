@@ -3,17 +3,7 @@ C:\Users\mgnew\Documents\GitHub\3D GameEngine\3D Game Engine\3D Game Engine\Cont
   (compiling source file 'JaegerEngine.cpp')
   
 C:\Users\mgnew\Documents\GitHub\3D GameEngine\3D Game Engine\3D Game Engine\JaegerEngine.cpp(12,12): warning C4244: 'argument': conversion from 'time_t' to 'unsigned int', possible loss of data
-C:\Users\mgnew\Documents\GitHub\3D GameEngine\3D Game Engine\3D Game Engine\JaegerEngine.cpp(16,14): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
-C:\Users\mgnew\Documents\GitHub\3D GameEngine\3D Game Engine\3D Game Engine\JaegerEngine.cpp(17,14): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
-C:\Users\mgnew\Documents\GitHub\3D GameEngine\3D Game Engine\3D Game Engine\JaegerEngine.cpp(18,14): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
-C:\Users\mgnew\Documents\GitHub\3D GameEngine\3D Game Engine\3D Game Engine\JaegerEngine.cpp(20,14): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
-C:\Users\mgnew\Documents\GitHub\3D GameEngine\3D Game Engine\3D Game Engine\JaegerEngine.cpp(21,14): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
-C:\Users\mgnew\Documents\GitHub\3D GameEngine\3D Game Engine\3D Game Engine\JaegerEngine.cpp(22,14): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
-C:\Users\mgnew\Documents\GitHub\3D GameEngine\3D Game Engine\3D Game Engine\JaegerEngine.cpp(24,14): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
-C:\Users\mgnew\Documents\GitHub\3D GameEngine\3D Game Engine\3D Game Engine\JaegerEngine.cpp(25,14): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
-C:\Users\mgnew\Documents\GitHub\3D GameEngine\3D Game Engine\3D Game Engine\JaegerEngine.cpp(26,14): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
-C:\Users\mgnew\Documents\GitHub\3D GameEngine\3D Game Engine\3D Game Engine\JaegerEngine.cpp(47,22): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data
-LINK : warning LNK4098: defaultlib 'MSVCRT' conflicts with use of other libs; use /NODEFAULTLIB:library
+C:\Users\mgnew\Documents\GitHub\3D GameEngine\3D Game Engine\3D Game Engine\JaegerEngine.cpp(55,22): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data
   3D Game Engine.vcxproj -> C:\Users\mgnew\Documents\GitHub\3D GameEngine\3D Game Engine\x64\Debug\3D Game Engine.exe
   'pwsh.exe' is not recognized as an internal or external command,
   operable program or batch file.

@@ -10,9 +10,6 @@ std::vector<glm::vec3> BoxCollider::GetVertices() const
 {
 	std::vector<glm::vec3> vertices(8);
 
-	glm::vec3 position = owner->position;
-	glm::vec3 rotation = owner->rotation;
-
 	//top
 	vertices[0] = glm::vec3( radius,  radius,  radius);
 	vertices[1] = glm::vec3( radius,  radius, -radius);
@@ -25,10 +22,9 @@ std::vector<glm::vec3> BoxCollider::GetVertices() const
 	vertices[6] = glm::vec3(-radius, -radius, -radius);
 	vertices[7] = glm::vec3(-radius, -radius,  radius);
 
-	glm::mat4 rotationMatrix = glm::mat4(glm::quat(glm::radians(rotation)));
 	for (size_t i = 0; i < vertices.size(); i++)
 	{
-		vertices[i] = position + glm::vec3(rotationMatrix * glm::vec4(vertices[i], 0.0f));
+		vertices[i] = owner->rotation * vertices[i]	+ owner->position;
 	}
 
 	return vertices;
@@ -36,7 +32,7 @@ std::vector<glm::vec3> BoxCollider::GetVertices() const
 
 std::vector<glm::vec3> BoxCollider::GetFaceNormals() const
 {
-	glm::vec3 rotation = owner->rotation;
+	glm::quat rotation = owner->rotation;
 
 	std::vector<glm::vec3> faceNormals
 	{
@@ -48,11 +44,10 @@ std::vector<glm::vec3> BoxCollider::GetFaceNormals() const
 		{ 0,-1, 0}  //bottom
 	};
 
-	glm::mat4 rotationMatrix = glm::mat4(glm::quat(glm::radians(rotation)));
-	for (size_t i = 0; i < faceNormals.size(); i++)
-	{
-		faceNormals[i] = glm::normalize(glm::vec3(rotationMatrix * glm::vec4(faceNormals[i], 0.0f)));
-	}
+    for (size_t i = 0; i < faceNormals.size(); i++)
+    {
+        faceNormals[i] = owner->rotation * faceNormals[i];
+    }
 
 	return faceNormals;
 }

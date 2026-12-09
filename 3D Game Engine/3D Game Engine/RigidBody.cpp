@@ -12,7 +12,8 @@ RigidBody::RigidBody(GameObject& owner, float mass, glm::vec3 linearVelocity, gl
 void RigidBody::Update(float deltaTime)
 {
 	owner->position += linearVelocity * deltaTime;
-	owner->rotation += angularVelocity * deltaTime;
+
+	owner->rotation = glm::normalize(owner->rotation + 0.5f * glm::quat(0, angularVelocity) * owner->rotation * deltaTime);
 }
 
 glm::vec3 RigidBody::GetLinearVelocity() const
@@ -42,18 +43,12 @@ float RigidBody::GetInverseIntertia() const
 		return 0.0f;
 	}
 
-	return 1.0f/ (mass/12.0f);
+	return 6.0f/mass;
 }
 
 glm::mat3 RigidBody::GetInverseIntertiaTensor() const
 {
-	float inverseIntertia = GetInverseIntertia();
-
-	return glm::mat3(
-		inverseIntertia, 0, 0,
-		0, inverseIntertia, 0,
-		0, 0, inverseIntertia
-	);
+	return glm::mat3(GetInverseIntertia());
 }
 
 void RigidBody::SetLinearVelocity(glm::vec3 linearVelocity)

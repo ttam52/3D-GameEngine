@@ -11,4 +11,7 @@ struct Contact
 
     glm::vec3 normal;
     float penetration = 0.f;
+
+    std::vector<float> accumulatedImpulse;
+    std::vector<float> targetVelocity;
 };

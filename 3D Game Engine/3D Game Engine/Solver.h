@@ -9,6 +9,7 @@ public:
 	~Solver();
 
 	void ResolveCollision(std::vector<Contact>& contacts);
+	void PrepareContact(Contact& contact);
 	void ResolveVelocity(Contact& contact);
 	void ResolvePenetration(Contact& contact);
 };

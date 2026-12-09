@@ -17,6 +17,7 @@ namespace Physics
 		std::vector<glm::vec3> bAxes = bBoxCollider.GetFaceNormals();
 		std::vector<AxesInfo> axes;
 
+		//face normals
 		for (size_t i = 0; i < aAxes.size(); i++)
 		{
 			axes.push_back(AxesInfo(aAxes[i], i, true));
@@ -24,6 +25,25 @@ namespace Physics
 		for (size_t i = 0; i < bAxes.size(); i++)
 		{
 			axes.push_back(AxesInfo(bAxes[i], i, false));
+		}
+
+		//edge cross products
+		for (size_t i = 0; i < aAxes.size(); i++)
+		{
+			for (size_t j = 0; j < bAxes.size(); j++)
+			{
+				glm::vec3 axis = glm::cross(aAxes[i], bAxes[j]);
+
+				float lengthSquared = glm::dot(axis, axis);
+
+				//ignore parrallel
+				if (lengthSquared < 0.00000001f)
+					continue;
+
+				axis /= glm::sqrt(lengthSquared);
+
+				axes.push_back(AxesInfo(axis, -1, false));
+			}
 		}
 
 		AxesInfo smallestAxis;
@@ -39,7 +59,12 @@ namespace Physics
 				return false;
 			}
 
-			float axisOverlap = glm::min(aMax, bMax) - glm::max(aMin, bMin);
+			if (axes[i].faceIndex == -1)
+			{
+				continue;
+			}
+
+			float axisOverlap = glm::min(aMax - bMin, bMax - aMin);
 
 			if (axisOverlap <= overlap || i == 0)
 			{
@@ -56,37 +81,21 @@ namespace Physics
 		}
 		glm::vec3 contactNormal = smallestAxis.axis;
 
-		//get reference face
 		Face referenceFace;
 		GameObject* incidentShape;
+
 		if (smallestAxis.fromA)
 		{
-			referenceFace = GetFace(a.GetBoxCollider(), contactNormal, smallestAxis.faceIndex);
+			referenceFace = GetBestFace(a.GetBoxCollider(),	contactNormal);
 			incidentShape = &b;
 		}
 		else
 		{
-			referenceFace = GetFace(b.GetBoxCollider(), -contactNormal, smallestAxis.faceIndex);
+			referenceFace = GetBestFace(b.GetBoxCollider(),	-contactNormal);
 			incidentShape = &a;
 		}
 
-		//get incident face
-		Face incidentFace;
-		std::vector<glm::vec3> incidentAxes = incidentShape->GetBoxCollider().GetFaceNormals();
-
-		float minDotProduct = std::numeric_limits<float>::max();
-		for (int i = 0; i < incidentAxes.size(); i++)
-		{
-			Face potentialIncidentFace = GetFace(incidentShape->GetBoxCollider(), incidentAxes[i], i);
-
-			float dotProduct = glm::dot(potentialIncidentFace.normal, referenceFace.normal);
-
-			if (dotProduct < minDotProduct)
-			{
-				minDotProduct = dotProduct;
-				incidentFace = potentialIncidentFace;
-			}
-		}
+		Face incidentFace = GetBestFace(incidentShape->GetBoxCollider(), -referenceFace.normal);
 
 		ConvexCollisionInfo contactInfo = {
 			contactNormal,
@@ -100,6 +109,7 @@ namespace Physics
 			*collisionInfo = contactInfo;
 		}
 
+		//std::cout << "convex contact" << std::endl;
 		return true;
 	}
 
@@ -169,7 +179,7 @@ namespace Physics
 				pointsOut.push_back(pointsIn[i]);
 			}
 
-			if (distancesFromEdge[i] * distancesFromEdge[j] < 0.00001f) //if points are on different sides of the plane
+			if (distancesFromEdge[i] * distancesFromEdge[j] < 0.0f) //if points are on different sides of the plane
 			{
 				float intersectionDistance = distancesFromEdge[i] / (distancesFromEdge[i] - distancesFromEdge[j]);
 				glm::vec3 intersection = pointsIn[i] + (pointsIn[j] - pointsIn[i]) * intersectionDistance;
@@ -194,6 +204,27 @@ namespace Physics
 
 		Face face = { faceVertices, normal };
 		return face;
+	}
+
+	Face GetBestFace(BoxCollider& collider, const glm::vec3& direction)
+	{
+		std::vector<glm::vec3> normals = collider.GetFaceNormals();
+
+		float bestDot = -std::numeric_limits<float>::max();
+		int bestIndex = 0;
+
+		for (size_t i = 0; i < normals.size(); i++)
+		{
+			float dot = glm::dot(normals[i], direction);
+
+			if (dot > bestDot)
+			{
+				bestDot = dot;
+				bestIndex = static_cast<int>(i);
+			}
+		}
+
+		return GetFace(collider, normals[bestIndex], bestIndex);
 	}
 
 	void ProjectVerticesOntoAxis(const glm::vec3& axis, const std::vector<glm::vec3>& vertices, float& min, float& max)

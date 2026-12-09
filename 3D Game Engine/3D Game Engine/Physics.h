@@ -31,4 +31,6 @@ namespace Physics
 	int ClipIncidentVerticesToReferenceFaceEdge(const std::vector<glm::vec3>& pointsIn, std::vector<glm::vec3>& pointsOut, glm::vec3 edgeNormal, glm::vec3 edgePoint);
 	void ProjectVerticesOntoAxis(const glm::vec3& axis, const std::vector<glm::vec3>& vertices, float& min, float& max);
 	Face GetFace(BoxCollider& collider, glm::vec3 normal, int faceIndex);
+	int FindFaceIndex(BoxCollider& collider, glm::vec3 targetNormal);
+	Face GetBestFace(BoxCollider& collider, const glm::vec3& direction);
 };
